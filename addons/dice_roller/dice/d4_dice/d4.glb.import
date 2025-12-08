@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/d4.glb-bfa689192bddbe30b9ec6d03265fbdbf.scn"]
 
 nodes/root_type="RigidBody3D"
 nodes/root_name="D4Dice"
-nodes/root_script=null
+nodes/root_script=Resource("uid://bvsfxvssma4qo", "res://addons/dice_roller/dice/d4_dice/D4Dice.cs")
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false

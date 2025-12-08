@@ -4,6 +4,7 @@ using System;
 /// <summary>
 /// Ten-sided dice
 /// </summary>
+[GlobalClass]
 public partial class D10Dice : Dice
 {
     private const float FaceElevationRadians = 50.0f * Mathf.Pi / 180.0f;

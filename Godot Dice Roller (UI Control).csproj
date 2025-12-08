@@ -5,7 +5,6 @@
     <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'ios' ">net9.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <LangVersion>12</LangVersion>
-    <Nullable>enable</Nullable>
     <RootNamespace>GodotDiceRollerUIControl</RootNamespace>
   </PropertyGroup>
 </Project>

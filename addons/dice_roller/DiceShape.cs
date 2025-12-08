@@ -6,6 +6,7 @@ using System.Linq;
 /// <summary>
 /// Resource for defining dice shapes
 /// </summary>
+[Tool]
 [GlobalClass]
 public partial class DiceShape : Resource
 {

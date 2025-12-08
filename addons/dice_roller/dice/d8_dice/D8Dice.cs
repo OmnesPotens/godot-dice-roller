@@ -16,6 +16,7 @@ using Godot;
 /// - 2d/sqrt(3) = 2
 /// - d = sqrt(3)
 /// </remarks>
+[GlobalClass]
 public partial class D8Dice : Dice
 {
     public static Texture2D Icon()

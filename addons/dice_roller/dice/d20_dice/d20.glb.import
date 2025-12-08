@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/d20.glb-7a234b6eaa2909b6ee19f0c29b8cfb39.scn"
 
 nodes/root_type=""
 nodes/root_name=""
-nodes/root_script=null
+nodes/root_script=Resource("uid://bdqf6ryqcqisf", "res://addons/dice_roller/dice/d20_dice/D20Dice.cs")
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false

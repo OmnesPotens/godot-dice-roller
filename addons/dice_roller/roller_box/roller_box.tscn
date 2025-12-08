@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://rqfuu652op82"]
+[gd_scene load_steps=6 format=3 uid="uid://rqfuu652op82"]
 
-[ext_resource type="Script" uid="uid://brknapsugro8t" path="res://addons/dice_roller/roller_box/roller_box.gd" id="1_10iax"]
+[ext_resource type="Script" uid="uid://biw36wfeueexu" path="res://addons/dice_roller/roller_box/RollerBox.cs" id="1_o2nic"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gg0cj"]
 rough = true
@@ -14,11 +14,12 @@ rim_tint = 0.64
 
 [sub_resource type="Environment" id="Environment_uo4yi"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2nic"]
+
 [node name="RollerBox" type="StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
 disable_mode = 2
 physics_material_override = SubResource("PhysicsMaterial_gg0cj")
-script = ExtResource("1_10iax")
+script = ExtResource("1_o2nic")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="."]
 use_collision = true
@@ -50,3 +51,6 @@ omni_attenuation = 1.172
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_uo4yi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_o2nic")

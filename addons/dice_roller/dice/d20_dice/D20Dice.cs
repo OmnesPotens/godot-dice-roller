@@ -17,6 +17,7 @@ using System;
 /// Relative size: d6 is 14mm, d20 is 22mm (ratio: 1.571428571428571)
 /// Source: https://www.dice.co.uk/outlines.htm
 /// </remarks>
+[GlobalClass]
 public partial class D20Dice : Dice
 {
     public static Texture2D Icon()

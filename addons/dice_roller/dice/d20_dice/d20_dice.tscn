@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=4 uid="uid://068ti25gfnhb"]
 
-[ext_resource type="Script" uid="uid://cpme5ky4l6uf6" path="res://addons/dice_roller/dice/d20_dice/d20_dice.gd" id="2_a0nkb"]
+[ext_resource type="Script" uid="uid://bdqf6ryqcqisf" path="res://addons/dice_roller/dice/d20_dice/D20Dice.cs" id="1_hdlnn"]
 [ext_resource type="Texture2D" uid="uid://dk3kgxuualtbj" path="res://addons/dice_roller/dice/d20_dice/d20-texture.png" id="3_061ol"]
 [ext_resource type="Material" uid="uid://df72api08qe5j" path="res://addons/dice_roller/dice/highlight_material.tres" id="3_x5ctw"]
 
@@ -49,7 +49,7 @@ points = PackedVector3Array(-0.875665, -0.349035, -0.000163496, -0.870522, -0.37
 size = Vector3(2.3, 2.05, 0.3)
 
 [node name="d20" type="RigidBody3D"]
-script = ExtResource("2_a0nkb")
+script = ExtResource("1_hdlnn")
 
 [node name="DiceMesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.571, 0, 0, 0, 1.571, 0, 0, 0, 1.571, 0, 0, 0)

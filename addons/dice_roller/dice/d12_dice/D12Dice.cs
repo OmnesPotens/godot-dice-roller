@@ -5,10 +5,11 @@ using System;
 /// <summary>
 /// Twelve-sided dodecahedron dice
 /// </summary>
+[GlobalClass]
 public partial class D12Dice : Dice
 {
-    private const float Cose = 2.0f / Mathf.Sqrt(5.0f);
-    private const float Sine = 1.0f / Mathf.Sqrt(5.0f);
+    private static float Cose = 2.0f / Mathf.Sqrt(5.0f);
+    private static float Sine = 1.0f / Mathf.Sqrt(5.0f);
     
     public static Texture2D Icon()
     {

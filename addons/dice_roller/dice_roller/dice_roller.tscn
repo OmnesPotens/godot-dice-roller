@@ -1,17 +1,36 @@
-[gd_scene load_steps=6 format=3 uid="uid://cnlssqpge8erk"]
+[gd_scene load_steps=11 format=3 uid="uid://cnlssqpge8erk"]
 
-[ext_resource type="Script" uid="uid://b5v38jipgsfyn" path="res://addons/dice_roller/dice_roller/dice_roller.gd" id="1_t7cjj"]
+[ext_resource type="Script" uid="uid://btddg6mip3wau" path="res://addons/dice_roller/dice_roller/DiceRoller.cs" id="1_qf6gv"]
+[ext_resource type="Script" uid="uid://dqx7u1jqsp02t" path="res://addons/dice_roller/DiceDef.cs" id="2_1uab6"]
 [ext_resource type="PackedScene" uid="uid://rqfuu652op82" path="res://addons/dice_roller/roller_box/roller_box.tscn" id="2_l4d7w"]
-[ext_resource type="Script" uid="uid://cohd4ovwrydr0" path="res://addons/dice_roller/dice_def.gd" id="2_qf6gv"]
-[ext_resource type="Script" uid="uid://biytwa7jguo6h" path="res://addons/dice_roller/dice_set.gd" id="5_5250g"]
+[ext_resource type="Script" uid="uid://bynku0q8hgcjd" path="res://addons/dice_roller/DiceSet.cs" id="3_lmc47"]
+[ext_resource type="Script" uid="uid://bubd5ywmim4qp" path="res://addons/dice_roller/DiceShape.cs" id="3_n8hte"]
 
-[sub_resource type="Resource" id="Resource_04y5o"]
-script = ExtResource("5_5250g")
+[sub_resource type="Resource" id="Resource_6u17g"]
+script = ExtResource("3_n8hte")
+
+[sub_resource type="Resource" id="Resource_qy5jo"]
+script = ExtResource("2_1uab6")
+Name = "red"
+Color = Color(0.69803923, 0.13333334, 0.13333334, 1)
+Shape = SubResource("Resource_6u17g")
+
+[sub_resource type="Resource" id="Resource_xn2yp"]
+script = ExtResource("3_n8hte")
+
+[sub_resource type="Resource" id="Resource_ju21x"]
+script = ExtResource("2_1uab6")
+Name = "yellow"
+Color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+Shape = SubResource("Resource_xn2yp")
+
+[sub_resource type="Resource" id="Resource_4k8fr"]
+script = ExtResource("3_lmc47")
+Dice = Array[ExtResource("2_1uab6")]([SubResource("Resource_qy5jo"), SubResource("Resource_ju21x")])
 
 [node name="DiceRoller" type="Node3D"]
-script = ExtResource("1_t7cjj")
-dice_set = SubResource("Resource_04y5o")
-interactive = true
+script = ExtResource("1_qf6gv")
+DiceSet = SubResource("Resource_4k8fr")
 metadata/_edit_lock_ = true
 
 [node name="RollerBox" parent="." instance=ExtResource("2_l4d7w")]

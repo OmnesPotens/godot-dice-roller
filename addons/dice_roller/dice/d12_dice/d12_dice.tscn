@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://b63e6p3csoku7"]
 
 [ext_resource type="PackedScene" uid="uid://dvtaimqc800xu" path="res://addons/dice_roller/dice/d12_dice/d12.glb" id="1_fgqp8"]
-[ext_resource type="Script" uid="uid://dis8oyig8bhyw" path="res://addons/dice_roller/dice/d12_dice/d12_dice.gd" id="2_gwc6i"]
+[ext_resource type="Script" uid="uid://yiebs80v0krf" path="res://addons/dice_roller/dice/d12_dice/D12Dice.cs" id="2_mjyf6"]
 [ext_resource type="Texture2D" uid="uid://cw2n1iwidwmj5" path="res://addons/dice_roller/dice/d12_dice/d12-texture.svg" id="3_gwc6i"]
 [ext_resource type="Material" uid="uid://df72api08qe5j" path="res://addons/dice_roller/dice/highlight_material.tres" id="4_mjyf6"]
 
@@ -17,7 +17,7 @@ height = 0.1
 radial_segments = 5
 
 [node name="d12" instance=ExtResource("1_fgqp8")]
-script = ExtResource("2_gwc6i")
+script = ExtResource("2_mjyf6")
 
 [node name="DiceMesh" parent="." index="0"]
 material_override = SubResource("StandardMaterial3D_mjyf6")

@@ -4,6 +4,7 @@ using System;
 /// <summary>
 /// Percentile dice (00-90)
 /// </summary>
+[GlobalClass]
 public partial class D10x10Dice : D10Dice
 {
     public new static Texture2D Icon()

@@ -1,5 +1,6 @@
 #if TOOLS
 using Godot;
+using Godot.Collections;
 using System.Collections.Generic;
 
 /// <summary>
@@ -52,7 +53,7 @@ public partial class DiceShapeInspector : EditorInspectorPlugin
             return false;
             
         // Create custom editor
-        var editor = new DiceShapePropertyEditor();
+        var editor = new DiceShapeEditor();
         var currentValue = @object.Get(name).As<DiceShape>();
         editor.Setup(name, currentValue);
         AddPropertyEditor(name, editor);

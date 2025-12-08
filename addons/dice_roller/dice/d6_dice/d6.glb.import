@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/d6.glb-bcb3d3fb22d839d59277a8b5973e7933.scn"]
 
 nodes/root_type="RigidBody3D"
 nodes/root_name="D6_test"
-nodes/root_script=null
+nodes/root_script=Resource("uid://26bmvxsb5fsk", "res://addons/dice_roller/dice/d6_dice/D6Dice.cs")
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false

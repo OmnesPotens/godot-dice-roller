@@ -12,6 +12,7 @@ using Godot;
 /// - Tetrahedron edges are diagonals of 2m side square: 2*sqrt(2) = 2.828427124746190
 /// - Height ≈ 2.6
 /// </remarks>
+[GlobalClass]
 public partial class D4Dice : Dice
 {
     public static Texture2D Icon()

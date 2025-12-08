@@ -1,5 +1,6 @@
 using Godot;
 using Godot.Collections;
+using System;
 
 /// <summary>
 /// Example scene demonstrating dice roller usage
@@ -7,25 +8,31 @@ using Godot.Collections;
 public partial class DiceRollerExample : Control
 {
     private Label resultLabel;
-    private Label dicesLabel;
+    private Label diceLabel;
     private DiceRollerControl diceRollerControl;
+    private DiceSetEditor diceSetEditor;
     private Button rollButton;
     private Button quickRollButton;
+    private Button editDiceSetButton;
     
     public override void _Ready()
     {
         // Get node references using unique names
         resultLabel = GetNode<Label>("%ResultLabel");
-        dicesLabel = GetNode<Label>("%DicesLabel");
+        diceLabel = GetNode<Label>("%DiceLabel");
         diceRollerControl = GetNode<DiceRollerControl>("%DiceRollerControl");
+        diceSetEditor = GetNode<DiceSetEditor>("%DiceSetEditor");
         rollButton = GetNode<Button>("%RollButton");
         quickRollButton = GetNode<Button>("%QuickRollButton");
+        editDiceSetButton = GetNode<Button>("%EditDiceSetButton");
         
-        // Connect signals
-        diceRollerControl.RollFinnished += OnDiceRollerControlRollFinnished;
+        // Connect C# events
+        diceRollerControl.RollFinished += OnDiceRollerControlRollFinished;
         diceRollerControl.RollStarted += OnDiceRollerControlRollStarted;
         rollButton.Pressed += OnRollButtonPressed;
         quickRollButton.Pressed += OnQuickRollButtonPressed;
+        editDiceSetButton.Pressed += OnEditDiceSetButtonPressed;
+        diceSetEditor.Confirmed += OnDiceSetEditorConfirmed;
         
         // Temporary hack to avoid small widgets in Android
         if (OS.GetName() == "Android")
@@ -48,18 +55,18 @@ public partial class DiceRollerExample : Control
         diceRollerControl.QuickRoll(); // Quick rotate roll
     }
     
-    private void OnDiceRollerControlRollFinnished(int result)
+    private void OnDiceRollerControlRollFinished(int result)
     {
         resultLabel.Text = $"Result: {result}";
         var perDiceResult = diceRollerControl.PerDiceResult();
-        dicesLabel.Text = FormatDiceResults(perDiceResult);
+        diceLabel.Text = FormatDiceResults(perDiceResult);
     }
     
     private void OnDiceRollerControlRollStarted()
     {
         resultLabel.Text = "Rolling...";
         var perDiceResult = diceRollerControl.PerDiceResult();
-        dicesLabel.Text = FormatDiceResults(perDiceResult);
+        diceLabel.Text = FormatDiceResults(perDiceResult);
     }
     
     private string FormatDiceResults(Dictionary results)
@@ -78,25 +85,32 @@ public partial class DiceRollerExample : Control
     // Optional: Add dice set editor functionality
     public void OnEditDiceSetButtonPressed()
     {
-        // Implementation for dice set editor would go here
-        GD.Print("Edit dice set - to be implemented");
+        diceSetEditor.SetDiceSet(diceRollerControl.DiceSet);
+        diceSetEditor.Show();
+        diceSetEditor.PopupCentered();
+    }
+    
+    private void OnDiceSetEditorConfirmed()
+    {
+        var newDiceSet = diceSetEditor.GetDiceSet();
+        diceRollerControl.DiceSet = newDiceSet;
+        // The example scene automatically adjusts the roller size based on the number of dice.
+        // This is optional behavior. You can comment out the line below to disable it.
+        AdjustRollerSize(newDiceSet.Dice.Count);
     }
     
     // Optional: Dynamic dice set adjustment based on count
     private void AdjustRollerSize(int diceCount)
     {
-        float sizeFactor = Mathf.Sqrt(diceCount / 3.0f);
-        diceRollerControl.RollerSize = new Vector3(
-            sizeFactor * 9.0f,
-            12.0f,
-            sizeFactor * 5.0f
-        );
+        float sizeFactor = Mathf.Sqrt(diceCount / 3.0f) + 1.0f;
+        diceRollerControl.RollerSize = new Vector3(sizeFactor, 1.0f, 5.0f) * DiceRollerControl.DefaultRollerSize;
     }
     
     // Example: Programmatically create dice set
     private void CreateCustomDiceSet()
     {
-        var diceSet = new Array<DiceDef>
+        var diceSet = new DiceSet();
+        diceSet.Dice = new Array<DiceDef>
         {
             new DiceDef
             {
@@ -119,6 +133,6 @@ public partial class DiceRollerExample : Control
         };
         
         diceRollerControl.DiceSet = diceSet;
-        AdjustRollerSize(diceSet.Count);
+        AdjustRollerSize(diceSet.Dice.Count);
     }
 }

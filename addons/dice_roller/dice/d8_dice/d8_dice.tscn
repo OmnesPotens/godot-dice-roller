@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://3t1q1ssagmgk"]
 
 [ext_resource type="PackedScene" uid="uid://dcwc3l5no165p" path="res://addons/dice_roller/dice/d8_dice/d8.glb" id="1_7o4q1"]
-[ext_resource type="Script" uid="uid://cuqq4dql6ual4" path="res://addons/dice_roller/dice/d8_dice/d8_dice.gd" id="2_qq6nv"]
+[ext_resource type="Script" uid="uid://bm56ittfope75" path="res://addons/dice_roller/dice/d8_dice/D8Dice.cs" id="2_7o4q1"]
 [ext_resource type="Texture2D" uid="uid://jy527w5o6fql" path="res://addons/dice_roller/dice/d8_dice/d8-texture.png" id="2_svqfi"]
 [ext_resource type="Material" uid="uid://df72api08qe5j" path="res://addons/dice_roller/dice/highlight_material.tres" id="3_svqfi"]
 
@@ -15,7 +15,7 @@ points = PackedVector3Array(-0.000318646, 1.62782, -0.000318646, -0.000318646, 1
 size = Vector3(2.3, 2.05, 0.3)
 
 [node name="d8" instance=ExtResource("1_7o4q1")]
-script = ExtResource("2_qq6nv")
+script = ExtResource("2_7o4q1")
 
 [node name="DiceMesh" parent="." index="0"]
 material_override = SubResource("StandardMaterial3D_53pf4")

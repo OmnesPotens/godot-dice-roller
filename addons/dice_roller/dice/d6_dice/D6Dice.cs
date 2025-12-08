@@ -3,6 +3,7 @@ using Godot;
 /// <summary>
 /// Standard six-sided cube dice
 /// </summary>
+[GlobalClass]
 public partial class D6Dice : Dice
 {
     public static Texture2D Icon()

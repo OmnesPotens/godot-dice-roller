@@ -5,6 +5,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Base class for all dice types
 /// </summary>
+[GlobalClass]
 public partial class Dice : RigidBody3D
 {
     [Export] public Color DiceColor { get; set; } = Colors.Brown;
@@ -75,6 +76,11 @@ public partial class Dice : RigidBody3D
         {
             collider.Shape.Margin = DiceSize * 0.1f;
         }
+    }
+
+    public void UpdateOriginalPosition(Vector3 newPosition)
+    {
+        OriginalPosition = newPosition;
     }
     
     public void Stop()

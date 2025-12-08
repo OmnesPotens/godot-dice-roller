@@ -1,15 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://rcpqfanm0w6q"]
+[gd_scene load_steps=5 format=3 uid="uid://rcpqfanm0w6q"]
 
-[ext_resource type="Script" uid="uid://dc6lp3kclhk51" path="res://examples/dice_roller/dice_roller_example.gd" id="1_2c8eh"]
-[ext_resource type="Script" uid="uid://dsiemp3pev01o" path="res://addons/dice_roller/dice_roller_control/dice_roller_control.gd" id="2_v500g"]
-[ext_resource type="Script" uid="uid://cohd4ovwrydr0" path="res://addons/dice_roller/dice_def.gd" id="3_ro3eo"]
+[ext_resource type="Script" uid="uid://c3wknu8sdi7tu" path="res://examples/dice_roller/DiceRollerExample.cs" id="1_2c8eh"]
+[ext_resource type="Script" uid="uid://w228e2l1p32k" path="res://addons/dice_roller/dice_roller_control/DiceRollerControl.cs" id="2_v500g"]
 [ext_resource type="Texture2D" uid="uid://bbettxwvmopka" path="res://addons/dice_roller/dice/d6_dice/d6_dice.svg" id="4_8808l"]
-[ext_resource type="Script" uid="uid://biytwa7jguo6h" path="res://addons/dice_roller/dice_set.gd" id="6_44x4u"]
 [ext_resource type="PackedScene" uid="uid://ckylb177r5dm5" path="res://examples/dice_roller/dice_set_editor.tscn" id="7_er2o7"]
-
-[sub_resource type="Resource" id="Resource_lj0ss"]
-script = ExtResource("6_44x4u")
-metadata/_custom_type_script = "uid://biytwa7jguo6h"
 
 [node name="DiceRollerExample" type="Control"]
 layout_mode = 3
@@ -35,8 +29,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 stretch = true
 script = ExtResource("2_v500g")
-dice_set = SubResource("Resource_lj0ss")
-roller_size = Vector3(27, 36, 15)
+RollerSize = Vector3(36, 48, 20)
 
 [node name="Labels" type="HFlowContainer" parent="Layout"]
 layout_mode = 2
@@ -46,8 +39,9 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="DicesLabel" type="Label" parent="Layout/Labels"]
+[node name="DiceLabel" type="Label" parent="Layout/Labels"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
@@ -70,17 +64,16 @@ size_flags_stretch_ratio = 2.0
 text = "Quick Roll"
 
 [node name="EditDiceSetButton" type="Button" parent="Layout/Buttons"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Dice Set"
 icon = ExtResource("4_8808l")
 
 [node name="DiceSetEditor" parent="." instance=ExtResource("7_er2o7")]
+unique_name_in_owner = true
 visible = false
 
-[connection signal="roll_finished" from="Layout/DiceRollerControl" to="." method="_on_dice_roller_control_roll_finished"]
-[connection signal="roll_started" from="Layout/DiceRollerControl" to="." method="_on_dice_roller_control_roll_started"]
 [connection signal="pressed" from="Layout/Buttons/RollButton" to="." method="_on_roll_button_pressed"]
 [connection signal="pressed" from="Layout/Buttons/QuickRollButton" to="." method="_on_quick_roll_button_pressed"]
 [connection signal="pressed" from="Layout/Buttons/EditDiceSetButton" to="." method="_on_edit_dice_set_button_pressed"]
-[connection signal="confirmed" from="DiceSetEditor" to="." method="_on_dice_set_editor_confirmed"]

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Static body that contains the dice rolling area with colliders
 /// </summary>
+[GlobalClass]
 public partial class RollerBox : StaticBody3D
 {
     [Export]
@@ -72,6 +73,9 @@ public partial class RollerBox : StaticBody3D
         }
     }
     private bool _debugCamera = false;
+    
+    [Export(PropertyHint.Range, "0,2,0.05")]
+    public float HeightZoomFactor { get; set; } = 0.5f;
     
     private Dictionary<string, CollisionShape3D> colliders = new();
     private List<MeshInstance3D> debugTokens = new();
@@ -212,9 +216,10 @@ public partial class RollerBox : StaticBody3D
         var viewportSize = viewport.GetVisibleRect().Size;
         var boxSize = Size();
         
-        const float margin = 0.05f;
-        float floorHeight = boxSize.Z + margin;
-        float floorWidth = boxSize.X + margin;
+        // Use a multiplicative margin for better scaling. 1.1f gives a 10% margin.
+        const float marginFactor = 1.1f;
+        float floorHeight = boxSize.Z * marginFactor;
+        float floorWidth = boxSize.X * marginFactor;
         float floorAspect = floorWidth / floorHeight;
         
         var camera = GetNodeOrNull<Camera3D>("OverCamera");
@@ -236,14 +241,30 @@ public partial class RollerBox : StaticBody3D
             floorAspect = floorWidth / floorHeight;
         }
         
-        float cameraToFloor = camera.Position.Y + boxSize.Y / 2;
+        // Determine which dimension of the floor dictates the camera view
         bool widerViewport = viewportSize.Aspect() > floorAspect;
+        float dimensionToAdapt = widerViewport ? floorHeight : floorWidth;
+
+        // Define a base distance from which to calculate a stable FOV.
+        // This makes the FOV dependent on floor size, but not height.
+        const float baseDistanceFactor = 1.0f;
+        float baseCameraToFloor = dimensionToAdapt * baseDistanceFactor;
+        camera.Fov = Mathf.RadToDeg(Mathf.Atan2(dimensionToAdapt / 2f, baseCameraToFloor)) * 2f;
+
+        // Calculate the total distance by adding a factor of the box's height.
+        // This moves the camera further away as the box gets taller, creating a zoom-out effect.
+        float totalCameraToFloor = baseCameraToFloor + (boxSize.Y * HeightZoomFactor);
+
+        // Set the camera's vertical position to achieve this total distance.
+        // cameraToFloor = camera.Position.Y + boxSize.Y / 2
+        camera.Position = new Vector3(
+            camera.Position.X,
+            totalCameraToFloor - (boxSize.Y / 2f),
+            camera.Position.Z
+        );
         
         camera.KeepAspect = widerViewport ? 
             Camera3D.KeepAspectEnum.Height : 
             Camera3D.KeepAspectEnum.Width;
-            
-        float dimensionToAdapt = widerViewport ? floorHeight : floorWidth;
-        camera.Fov = Mathf.RadToDeg(Mathf.Atan2(dimensionToAdapt / 2, cameraToFloor)) * 2;
     }
 }

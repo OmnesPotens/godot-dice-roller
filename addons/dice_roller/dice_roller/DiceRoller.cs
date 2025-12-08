@@ -5,13 +5,14 @@ using System.Linq;
 /// <summary>
 /// Main dice roller node that manages multiple dice in a rolling box
 /// </summary>
+[GlobalClass]
 public partial class DiceRoller : Node3D
 {
     private const float Margin = 1.0f;
     private const float LaunchHeight = Dice.DiceSize * 5.0f;
     
     [Export]
-    public Array<DiceDef> DiceSet
+    public DiceSet DiceSet
     {
         get => _diceSet;
         set
@@ -25,7 +26,7 @@ public partial class DiceRoller : Node3D
             ReloadDices();
         }
     }
-    private Array<DiceDef> _diceSet = new();
+    private DiceSet _diceSet = new();
     
     [Export]
     public Color RollerColor
@@ -66,7 +67,7 @@ public partial class DiceRoller : Node3D
     public bool Interactive { get; set; } = false;
     
     [Signal]
-    public delegate void RollFinnishedEventHandler(int value);
+    public delegate void RollFinishedEventHandler(int value);
     
     [Signal]
     public delegate void RollStartedEventHandler();
@@ -103,7 +104,7 @@ public partial class DiceRoller : Node3D
         rollerBox.Height = _rollerSize.Y;
         rollerBox.Depth = _rollerSize.Z;
         
-        if (_diceSet.Count == 0)
+        if (_diceSet.Dice.Count == 0)
         {
             SetDefaultDiceSet();
         }
@@ -116,7 +117,8 @@ public partial class DiceRoller : Node3D
     
     private void SetDefaultDiceSet()
     {
-        _diceSet = new Array<DiceDef>
+        _diceSet = new DiceSet();
+        _diceSet.Dice = new Array<DiceDef>
         {
             new DiceDef
             {
@@ -138,7 +140,7 @@ public partial class DiceRoller : Node3D
     {
         var usedNames = new System.Collections.Generic.HashSet<string>();
         
-        foreach (var dice in _diceSet)
+        foreach (var dice in _diceSet.Dice)
         {
             string namePrefix = !string.IsNullOrEmpty(dice.Name) ? dice.Name : "dice";
             string diceName = namePrefix;
@@ -192,7 +194,7 @@ public partial class DiceRoller : Node3D
     
     private void ReloadDices()
     {
-        if (_diceSet == null || _diceSet.Count == 0)
+        if (_diceSet == null || _diceSet.Dice.Count == 0)
         {
             SetDefaultDiceSet();
             return;
@@ -201,7 +203,7 @@ public partial class DiceRoller : Node3D
         ClearDices();
         EnsureValidAndUniqueDiceNames();
         
-        foreach (var diceDef in _diceSet)
+        foreach (var diceDef in _diceSet.Dice)
         {
             AddDiceScene(diceDef);
         }
@@ -261,7 +263,7 @@ public partial class DiceRoller : Node3D
             float diceZ = -spanZ / 2 + spanZ / rows * (0.5f + row);
             
             dice.Position = new Vector3(diceX, LaunchHeight, diceZ);
-            dice.OriginalPosition = dice.Position;
+            dice.UpdateOriginalPosition(dice.Position);
         }
     }
     
@@ -273,7 +275,7 @@ public partial class DiceRoller : Node3D
             return;
             
         _rolling = false;
-        EmitSignal(SignalName.RollFinnished, TotalValue);
+        EmitSignal(SignalName.RollFinished, TotalValue);
     }
     
     public override void _Input(InputEvent @event)
@@ -294,6 +296,57 @@ public partial class DiceRoller : Node3D
             {
                 QuickRoll();
             }
+        }
+    }
+    
+    /// <summary>
+    /// Forces all currently rolling dice to stop and report their current value.
+    /// This is used to resolve rolls that get stuck due to physics engine quirks.
+    /// </summary>
+    public void ForceFinish()
+    {
+        if (!_rolling) return;
+
+        foreach (var dice in dices)
+        {
+            if (result.ContainsKey(dice.Name))
+            {
+                continue;
+            }
+
+            // Stop the die's physics movement
+            if (dice is RigidBody3D rb)
+            {
+                rb.LinearVelocity = Vector3.Zero;
+                rb.AngularVelocity = Vector3.Zero;
+                rb.Sleeping = true;
+            }
+
+            // Manually read the value by finding which face normal is pointing up the most.
+            var sidesField = dice.GetType().GetField("sides", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            if (sidesField == null || sidesField.GetValue(dice) is not System.Collections.Generic.Dictionary<int, Vector3> sides)
+            {
+                GD.PrintErr($"Could not read 'sides' dictionary from dice '{dice.Name}'. Reporting 0.");
+                OnFinishedDiceRolling(0, dice.Name);
+                continue;
+            }
+
+            int bestValue = 0;
+            float maxDot = -2.0f; // Lower than any possible dot product (-1 to 1)
+
+            foreach (var (value, normal) in sides)
+            {
+                // Transform the die's local normal vector to global/world space
+                Vector3 globalNormal = dice.Basis * normal;
+                float dot = globalNormal.Dot(Vector3.Up);
+
+                if (dot > maxDot)
+                {
+                    maxDot = dot;
+                    bestValue = value;
+                }
+            }
+            OnFinishedDiceRolling(bestValue, dice.Name);
         }
     }
     
